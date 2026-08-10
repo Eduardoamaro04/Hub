@@ -1,490 +1,1034 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Área Dev — Nova Arcade</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0A0C12;
-    --bg-alt:#10121C;
-    --surface:#181B29;
-    --surface-2:#1F2333;
-    --violet:#8B5CF6;
-    --violet-deep:#6D28D9;
-    --cyan:#2DD4BF;
-    --text:#F1F2F8;
-    --text-muted:#9498AC;
-    --text-faint:#5C6079;
-    --line:rgba(255,255,255,0.08);
-    --radius:14px;
-    --green:#4ADE80;
-    --amber:#FBBF24;
-    --red:#F87171;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{font-family:'Chakra Petch',sans-serif;letter-spacing:0.01em;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  a{color:inherit;text-decoration:none;}
-  ul{list-style:none;}
-  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevHub</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0C12;
+      --bg-alt: #10121C;
+      --surface: #181B29;
+      --surface-2: #1F2333;
+      --violet: #8B5CF6;
+      --violet-deep: #6D28D9;
+      --cyan: #2DD4BF;
+      --text: #F1F2F8;
+      --text-muted: #9498AC;
+      --text-faint: #5C6079;
+      --line: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+      --green: #4ADE80;
+      --amber: #FBBF24;
+      --red: #F87171;
+    }
 
-  /* ============ HEADER ============ */
-  header.main{
-    background:rgba(10,12,18,0.9);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-    position:sticky;top:0;z-index:50;
-  }
-  header.main .wrap{
-    display:flex;align-items:center;justify-content:space-between;height:72px;
-  }
-  .logo{display:flex;align-items:center;gap:10px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:22px;}
-  .logo-mark{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;}
-  .logo-mark svg{width:100%;height:100%;display:block;}
-  .logo-word{display:flex;align-items:baseline;gap:2px;}
-  .logo .plus{color:var(--violet);}
-  nav.primary ul{display:flex;align-items:center;gap:36px;font-size:13.5px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;}
-  nav.primary a{display:inline-flex;align-items:center;color:var(--text-muted);padding:8px 0;border-bottom:2px solid transparent;line-height:1;transition:color .2s,border-color .2s;}
-  nav.primary a:hover,nav.primary a.active{color:var(--text);border-color:var(--violet);}
-  nav.primary a.nav-dev{gap:6px;color:var(--cyan);}
-  nav.primary a.nav-dev::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);}
-  nav.primary a.nav-dev.active{border-color:var(--cyan);}
-  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;color:var(--text);font-size:18px;cursor:pointer;}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  /* ============ PAGE HEAD ============ */
-  .page-head{padding:52px 0 36px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
-  .page-head::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 88% 0%, rgba(45,212,191,0.14), transparent 50%);
-    pointer-events:none;
-  }
-  .page-head .wrap{position:relative;}
-  .private-tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--cyan);background:rgba(45,212,191,0.08);border:1px solid rgba(45,212,191,0.25);
-    padding:6px 12px;border-radius:100px;margin-bottom:18px;
-  }
-  .private-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);}
-  .page-head h1{font-size:clamp(30px,3.6vw,42px);font-weight:700;margin-bottom:10px;}
-  .page-head p{color:var(--text-muted);font-size:15px;max-width:560px;}
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* ============ SECTION ============ */
-  .section{padding:56px 0;}
-  .section-title{
-    font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);
-    margin-bottom:20px;display:flex;align-items:center;gap:10px;
-  }
-  .section-title::after{content:"";flex:1;height:1px;background:var(--line);}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* ============ QUICK LINKS ============ */
-  .quick-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-  }
-  .quick-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;display:flex;flex-direction:column;gap:10px;
-    transition:transform .18s ease,border-color .18s ease;
-  }
-  .quick-card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,0.4);}
-  .quick-card .icon{
-    width:38px;height:38px;border-radius:9px;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(139,92,246,0.14);color:var(--violet);
-  }
-  .quick-card h3{font-size:15px;}
-  .quick-card p{color:var(--text-muted);font-size:12.5px;}
-  .quick-card .go{font-size:12px;font-weight:600;color:var(--cyan);margin-top:auto;}
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.01em;
+    }
 
-  /* ============ REPO TABLE ============ */
-  .repo-table{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-  }
-  .repo-row{
-    display:grid;
-    grid-template-columns:1.4fr 0.9fr 1fr 1.3fr;
-    gap:16px;align-items:center;
-    padding:16px 22px;
-    border-top:1px solid var(--line);
-  }
-  .repo-row:first-child{border-top:none;}
-  .repo-head{
-    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;
-    color:var(--text-faint);padding:14px 22px;
-  }
-  .repo-name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;}
-  .repo-name .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
-  .dot-live{background:var(--green);box-shadow:0 0 6px var(--green);}
-  .dot-dev{background:var(--amber);box-shadow:0 0 6px var(--amber);}
-  .repo-status{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;}
-  .repo-status.live{color:var(--green);}
-  .repo-status.dev{color:var(--amber);}
-  .repo-domain{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);word-break:break-all;}
-  .repo-links{display:flex;gap:10px;flex-wrap:wrap;}
-  .repo-links a{
-    font-size:12px;font-weight:600;color:var(--text);
-    border:1px solid var(--line);padding:6px 12px;border-radius:7px;
-    display:inline-flex;align-items:center;gap:6px;
-    transition:border-color .2s,color .2s;
-  }
-  .repo-links a:hover{border-color:var(--violet);color:var(--violet);}
-  .repo-links a.disabled{color:var(--text-faint);pointer-events:none;opacity:.5;}
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-  /* ============ NOTES ============ */
-  .notes-box{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px;
-  }
-  .notes-box textarea{
-    width:100%;min-height:160px;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;
-    color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;padding:16px;resize:vertical;
-    line-height:1.6;
-  }
-  .notes-box textarea:focus{outline:2px solid var(--cyan);outline-offset:2px;}
-  .notes-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
-  .notes-hint{font-size:12px;color:var(--text-faint);}
-  .btn-save{
-    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;
-    background:var(--violet);color:#fff;border:none;padding:9px 18px;border-radius:8px;cursor:pointer;
-    transition:background .18s ease;
-  }
-  .btn-save:hover{background:#7C4DEF;}
-  .btn-save.saved{background:var(--green);}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* ============ ENV ADD ============ */
-  .config-note{
-    margin-top:14px;font-size:12.5px;color:var(--text-faint);
-    background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
-  }
-  .config-note code{color:var(--cyan);}
+    ul {
+      list-style: none;
+    }
 
-  footer{background:var(--bg-alt);padding:40px 0;border-top:1px solid var(--line);margin-top:20px;}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-faint);flex-wrap:wrap;gap:12px;}
-  footer a:hover{color:var(--cyan);}
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
 
-  @media (max-width:920px){
-    nav.primary{display:none;}
-    .nav-toggle{display:block;}
-    .quick-grid{grid-template-columns:repeat(2,1fr);}
-    .repo-row{grid-template-columns:1fr;gap:8px;}
-    .repo-head{display:none;}
-  }
-  @media (max-width:600px){
-    .wrap{padding:0 20px;}
-    .quick-grid{grid-template-columns:1fr;}
-  }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
 
-  /* ============ BOTTOM MOBILE NAV ============ */
-  .bottom-nav{
-    display:none;
-    position:fixed;
-    bottom:0;left:0;right:0;
-    z-index:60;
-    background:rgba(16,18,28,0.95);
-    backdrop-filter:blur(14px);
-    border-top:1px solid var(--line);
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-  }
-  .bottom-nav ul{
-    display:flex;
-    justify-content:space-around;
-    align-items:stretch;
-  }
-  .bottom-nav li{flex:1;display:flex;}
-  .bottom-nav a{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:4px;
-    padding:8px 4px 6px;
-    border-radius:12px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:10px;
-    letter-spacing:0.02em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    transition:color .2s, background .2s;
-  }
-  .bottom-nav a svg{width:20px;height:20px;}
-  .bottom-nav a:active{background:rgba(255,255,255,0.06);}
-  .bottom-nav a.active{color:var(--cyan);}
-  .bottom-nav a.tab-hub{color:var(--violet);}
+    /* ============ HEADER ============ */
+    header.main {
+      background: rgba(10, 12, 18, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
 
-  @media (max-width:760px){
-    .bottom-nav{display:block;}
-    body{padding-bottom:70px;}
-  }
-</style>
+    header.main .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-word {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .logo .plus {
+      color: var(--violet);
+    }
+
+    nav.primary ul {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    nav.primary a {
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-muted);
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      line-height: 1;
+      transition: color .2s, border-color .2s;
+    }
+
+    nav.primary a:hover,
+    nav.primary a.active {
+      color: var(--text);
+      border-color: var(--violet);
+    }
+
+    nav.primary a.nav-dev {
+      gap: 6px;
+      color: var(--cyan);
+    }
+
+    nav.primary a.nav-dev::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+    }
+
+    nav.primary a.nav-dev.active {
+      border-color: var(--cyan);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* ============ PAGE HEAD ============ */
+    .page-head {
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-head::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 0%, rgba(45, 212, 191, 0.14), transparent 50%);
+      pointer-events: none;
+    }
+
+    .page-head .wrap {
+      position: relative;
+    }
+
+    .private-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 6px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+
+    .private-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+    }
+
+    .page-head h1 {
+      font-size: clamp(30px, 3.6vw, 42px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    /* ============ SECTION ============ */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ============ QUICK LINKS ============ */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+
+    .quick-card:active {
+      transform: scale(0.97) translateY(0);
+      border-color: rgba(139, 92, 246, 0.6);
+      transition: transform .08s ease, border-color .08s ease;
+    }
+
+    .quick-card .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(139, 92, 246, 0.14);
+      color: var(--violet);
+    }
+
+    .quick-card h3 {
+      font-size: 15px;
+    }
+
+    .quick-card p {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .quick-card .go {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-top: auto;
+    }
+
+    /* ============ REPO TABLE ============ */
+    .repo-table {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .repo-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr 1fr 1.3fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .repo-row:first-child {
+      border-top: none;
+    }
+
+    .repo-head {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding: 14px 22px;
+    }
+
+    .repo-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .repo-name .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-live {
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    .dot-dev {
+      background: var(--amber);
+      box-shadow: 0 0 6px var(--amber);
+    }
+
+    .repo-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .repo-status.live {
+      color: var(--green);
+    }
+
+    .repo-status.dev {
+      color: var(--amber);
+    }
+
+    .repo-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .repo-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .repo-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .2s, color .2s;
+    }
+
+    .repo-links a:hover {
+      border-color: var(--violet);
+      color: var(--violet);
+    }
+
+    .repo-links a:active {
+      transform: scale(0.94);
+      transition: transform .08s ease;
+    }
+
+    .repo-links a.disabled {
+      color: var(--text-faint);
+      pointer-events: none;
+      opacity: .5;
+    }
+
+    /* ============ NOTES ============ */
+    .notes-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .notes-box textarea {
+      width: 100%;
+      min-height: 160px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 16px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .notes-box textarea:focus {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .notes-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .notes-hint {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    .btn-save {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--violet);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+
+    .btn-save:hover {
+      background: #7C4DEF;
+    }
+
+    .btn-save.saved {
+      background: var(--green);
+    }
+
+    /* ============ ENV ADD ============ */
+    .config-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--text-faint);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .config-note code {
+      color: var(--cyan);
+    }
+
+    footer {
+      background: var(--bg-alt);
+      padding: 56px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-grid h4 {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 16px;
+    }
+
+    .footer-grid ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-grid ul a {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      transition: color .2s;
+    }
+
+    .footer-grid ul a:hover {
+      color: var(--cyan);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      font-size: 12.5px;
+      color: var(--text-faint);
+    }
+
+    .footer-bottom .socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-bottom .socials a {
+      color: var(--text-faint);
+    }
+
+    .footer-bottom .socials a:hover {
+      color: var(--violet);
+    }
+
+    @media (max-width:920px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width:920px) {
+      nav.primary {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .repo-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .repo-head {
+        display: none;
+      }
+    }
+
+    @media (max-width:600px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============ BOTTOM MOBILE NAV ============ */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(16, 18, 28, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav ul {
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+    }
+
+    .bottom-nav li {
+      flex: 1;
+      display: flex;
+    }
+
+    .bottom-nav a {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px 6px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      transition: color .2s, background .2s;
+    }
+
+    .bottom-nav a svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .bottom-nav a:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .bottom-nav a.active {
+      color: var(--cyan);
+    }
+
+    .bottom-nav a.tab-hub {
+      color: var(--violet);
+    }
+
+    @media (max-width:760px) {
+      .bottom-nav {
+        display: block;
+      }
+
+      body {
+        padding-bottom: 70px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="main">
-  <div class="wrap">
-    <a href="index.html" class="logo">
-      <span class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="588.6 540.82 873.45 960.31">
-<path fill="rgb(254,254,254)" d="M 1024.74 540.815 C 1038.87 549.94 1056.32 559.621 1070.98 568.269 L 1158.56 619.993 C 1260.04 679.586 1361.17 739.77 1461.95 800.542 L 1462.05 1242.55 L 1026.46 1501.12 C 1020.72 1501.06 627.63 1267.03 588.958 1243.09 C 588.202 1193.68 588.878 1142.51 588.878 1092.98 L 588.91 800.083 C 733.248 713.167 881.149 628.527 1024.74 540.815 z M 603.465 1234.39 L 885.205 1401.32 L 977.494 1456.46 C 983.798 1460.23 1021.22 1483.68 1025.78 1484.22 L 1447.67 1233.78 C 1445.71 1134.68 1447.09 1029.18 1447.39 929.754 C 1447.88 889.595 1447.84 849.432 1447.28 809.274 C 1338.93 744.108 1230.25 679.506 1121.23 615.472 L 1052.97 575.225 C 1049.15 572.974 1027.62 560.065 1024.51 558.939 L 760.831 715.444 C 709.796 745.776 653.864 777.641 603.824 808.913 C 601.36 950.447 604.693 1092.75 603.465 1234.39 z"/>
-<path fill="rgb(254,254,254)" d="M 1031.13 603.168 C 1047.69 610.182 1099.89 642.454 1114.66 655.323 C 1118.6 658.761 1136.11 691.201 1140.6 698.797 C 1149.05 693.932 1159.95 686.484 1168.35 681.054 C 1191.37 693.339 1215.48 708.131 1237.92 721.647 C 1238.18 736.084 1238.06 750.795 1237.99 765.243 C 1237.58 853.456 1238.82 941.822 1237.82 1030.02 L 1186.79 1030.11 C 1185.89 940.7 1186.88 849.739 1186.84 760.167 C 1177.53 754.817 1168.17 749.55 1158.77 744.367 C 1159.37 781.278 1158.9 819.483 1158.94 856.5 L 1158.9 911.318 C 1142.52 902.864 1124.74 892.559 1108.97 882.99 C 1108.17 829.714 1108.64 773.765 1108.81 720.448 C 1100.01 714.107 1090.28 707.994 1081.16 702.047 C 1079.74 810.406 1080.99 921.329 1080.99 1029.88 C 1064.35 1029.81 1047.7 1029.86 1031.06 1030.02 L 1031.13 603.168 z"/>
-<path fill="rgb(254,254,254)" d="M 996.765 614.967 C 999.211 619.571 997.926 983.659 997.927 1030.01 L 945.879 1030.01 C 945.5 979.396 945.449 928.782 945.724 878.169 L 878.234 878.202 C 878.597 893.579 878.328 910.036 878.353 925.5 L 878.245 1030.12 L 827.655 1029.96 L 827.823 718.823 C 879.274 684.24 943.353 646.441 996.765 614.967 z M 878.274 750.384 C 878.197 759.055 876.799 819.288 879.299 823.03 L 945.888 823.009 C 945.895 811.453 946.773 712.297 944.671 709.989 C 925.765 720.868 895.813 738.277 878.274 750.384 z"/>
-<path fill="rgb(254,254,254)" d="M 1182.88 1055.56 L 1369.91 1055.78 L 1370.02 1126.18 C 1357.35 1133.71 1345.2 1142.19 1332.35 1149.44 C 1344.74 1155.32 1357.22 1159.96 1370.01 1164.86 L 1370.07 1235.95 C 1354.4 1245.85 1338.33 1255.55 1322.52 1265.26 C 1304.64 1275.42 1283.97 1288.88 1266.14 1299.76 L 1182.89 1350.17 C 1181.67 1252.77 1182.99 1153.19 1182.88 1055.56 z M 1236.6 1213.24 C 1236.54 1226.03 1236.8 1240.17 1236.41 1252.84 L 1259.47 1238.76 C 1277.89 1227.7 1300.23 1215.03 1316.9 1202.13 C 1306.09 1195.77 1292.96 1191.75 1280.98 1187.85 L 1236.6 1213.24 z M 1236.73 1154.54 C 1253.17 1145.31 1269.7 1136.25 1286.32 1127.35 C 1295.73 1121.92 1305.18 1116.55 1314.65 1111.23 L 1236.68 1111.09 L 1236.73 1154.54 z"/>
-<path fill="rgb(254,254,254)" d="M 1056.99 1055.51 L 1110.12 1055.86 L 1110.14 1125.5 L 1110.25 1381.14 L 1024.83 1441.11 C 995.506 1421.81 966.546 1401.97 937.963 1381.59 L 937.974 1055.85 C 953.778 1055.05 974.843 1055.63 991.058 1055.58 L 991.055 1346.62 C 1002.22 1354.63 1013.3 1362.77 1024.29 1371.03 C 1035.28 1362.77 1046.21 1354.43 1057.08 1346.01 C 1055.92 1249.99 1056.99 1151.7 1056.99 1055.51 z"/>
-<path fill="rgb(254,254,254)" d="M 793.821 735.167 C 796.095 740.336 795.063 788.429 795.018 798.044 L 686.205 862.431 C 685.982 899.971 685.991 937.512 686.231 975.052 C 705.175 974.996 724.119 975.049 743.062 975.211 L 743.003 930.219 C 734.201 935.271 724.91 940.192 715.982 945.078 L 716.051 887.738 C 740.678 873.293 768.625 857.057 794.016 844.202 C 794.953 864.805 794.488 886.194 794.361 906.876 L 794.296 1030.13 L 634.918 1030.1 L 634.961 830.64 C 655.782 817.621 677.458 805.217 698.488 792.34 C 729.98 773.057 761.582 753.069 793.821 735.167 z"/>
-<path fill="rgb(254,254,254)" d="M 679.912 1055.45 L 733.025 1055.7 L 733.055 1134.53 C 759.821 1150.48 786.809 1166.07 814.009 1181.27 L 813.994 1055.62 L 867.884 1055.87 L 868.055 1298.5 L 867.849 1350.38 C 856.27 1345.11 826.24 1325.87 814.167 1318.51 C 813.757 1293.67 814.077 1267.88 814.053 1242.96 C 787.207 1227.2 760.19 1211.73 733.009 1196.56 C 733.302 1220.35 733.038 1244.71 733.039 1268.55 C 716.448 1260.04 695.494 1246.96 679.764 1236.84 C 678.377 1221.8 678.028 1061.23 679.912 1055.45 z"/>
-<path fill="rgb(254,254,254)" d="M 1268.11 737.806 C 1280.15 743.282 1307.61 760.752 1320.04 768.205 L 1416.98 825.838 L 1417.06 884.438 C 1386.92 871.057 1350.65 846.142 1319.8 830.499 L 1319.77 866.658 L 1378.24 885.907 C 1378.94 905.921 1378.69 926.975 1378.74 947.073 C 1366.8 941.935 1353.77 936.945 1341.64 932.043 L 1319.76 923.134 L 1319.85 975.057 L 1381.57 974.983 C 1392.26 974.989 1406.78 974.611 1417.05 975.547 L 1417 1030.1 L 1268.16 1030.1 L 1268.11 737.806 z"/>
-</svg></span>
-      <span class="logo-word">DEV<span class="plus">HUB</span></span>
-    </a>
-    <nav class="primary">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="index.html#jogos">Jogos</a></li>
-        <li><a href="index.html#sobre">Sobre</a></li>
-        <li><a href="index.html#contato">Contato</a></li>
-        <li><a href="area-dev.html" class="active nav-dev">Área Dev</a></li>
-      </ul>
-    </nav>
-    <button class="nav-toggle" aria-label="Abrir menu">☰</button>
-  </div>
-</header>
-
-<section class="page-head" id="topo">
-  <div class="wrap">
-    <span class="private-tag"><span class="dot"></span> uso pessoal · não indexado</span>
-    <h1>Área Dev</h1>
-    <p>Painel de controle para gerenciar os repositórios, deploys e pendências dos jogos da Nova Arcade. Essa página não faz parte da navegação pública do hub.</p>
-  </div>
-</section>
-
-<section class="section" id="acessos">
-  <div class="wrap">
-    <div class="section-title">Acessos rápidos</div>
-    <div class="quick-grid">
-
-      <a class="quick-card" href="https://github.com/SEU-USUARIO" target="_blank" rel="noopener noreferrer">
-        <div class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.43-2.69 5.4-5.25 5.69.42.36.78 1.08.78 2.18 0 1.57-.02 2.84-.02 3.23 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-        </div>
-        <h3>GitHub</h3>
-        <p>Perfil e organização com todos os repositórios dos jogos.</p>
-        <span class="go">Abrir perfil →</span>
+  <header class="main">
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="588.6 540.82 873.45 960.31">
+            <path fill="rgb(254,254,254)"
+              d="M 1024.74 540.815 C 1038.87 549.94 1056.32 559.621 1070.98 568.269 L 1158.56 619.993 C 1260.04 679.586 1361.17 739.77 1461.95 800.542 L 1462.05 1242.55 L 1026.46 1501.12 C 1020.72 1501.06 627.63 1267.03 588.958 1243.09 C 588.202 1193.68 588.878 1142.51 588.878 1092.98 L 588.91 800.083 C 733.248 713.167 881.149 628.527 1024.74 540.815 z M 603.465 1234.39 L 885.205 1401.32 L 977.494 1456.46 C 983.798 1460.23 1021.22 1483.68 1025.78 1484.22 L 1447.67 1233.78 C 1445.71 1134.68 1447.09 1029.18 1447.39 929.754 C 1447.88 889.595 1447.84 849.432 1447.28 809.274 C 1338.93 744.108 1230.25 679.506 1121.23 615.472 L 1052.97 575.225 C 1049.15 572.974 1027.62 560.065 1024.51 558.939 L 760.831 715.444 C 709.796 745.776 653.864 777.641 603.824 808.913 C 601.36 950.447 604.693 1092.75 603.465 1234.39 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 1031.13 603.168 C 1047.69 610.182 1099.89 642.454 1114.66 655.323 C 1118.6 658.761 1136.11 691.201 1140.6 698.797 C 1149.05 693.932 1159.95 686.484 1168.35 681.054 C 1191.37 693.339 1215.48 708.131 1237.92 721.647 C 1238.18 736.084 1238.06 750.795 1237.99 765.243 C 1237.58 853.456 1238.82 941.822 1237.82 1030.02 L 1186.79 1030.11 C 1185.89 940.7 1186.88 849.739 1186.84 760.167 C 1177.53 754.817 1168.17 749.55 1158.77 744.367 C 1159.37 781.278 1158.9 819.483 1158.94 856.5 L 1158.9 911.318 C 1142.52 902.864 1124.74 892.559 1108.97 882.99 C 1108.17 829.714 1108.64 773.765 1108.81 720.448 C 1100.01 714.107 1090.28 707.994 1081.16 702.047 C 1079.74 810.406 1080.99 921.329 1080.99 1029.88 C 1064.35 1029.81 1047.7 1029.86 1031.06 1030.02 L 1031.13 603.168 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 996.765 614.967 C 999.211 619.571 997.926 983.659 997.927 1030.01 L 945.879 1030.01 C 945.5 979.396 945.449 928.782 945.724 878.169 L 878.234 878.202 C 878.597 893.579 878.328 910.036 878.353 925.5 L 878.245 1030.12 L 827.655 1029.96 L 827.823 718.823 C 879.274 684.24 943.353 646.441 996.765 614.967 z M 878.274 750.384 C 878.197 759.055 876.799 819.288 879.299 823.03 L 945.888 823.009 C 945.895 811.453 946.773 712.297 944.671 709.989 C 925.765 720.868 895.813 738.277 878.274 750.384 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 1182.88 1055.56 L 1369.91 1055.78 L 1370.02 1126.18 C 1357.35 1133.71 1345.2 1142.19 1332.35 1149.44 C 1344.74 1155.32 1357.22 1159.96 1370.01 1164.86 L 1370.07 1235.95 C 1354.4 1245.85 1338.33 1255.55 1322.52 1265.26 C 1304.64 1275.42 1283.97 1288.88 1266.14 1299.76 L 1182.89 1350.17 C 1181.67 1252.77 1182.99 1153.19 1182.88 1055.56 z M 1236.6 1213.24 C 1236.54 1226.03 1236.8 1240.17 1236.41 1252.84 L 1259.47 1238.76 C 1277.89 1227.7 1300.23 1215.03 1316.9 1202.13 C 1306.09 1195.77 1292.96 1191.75 1280.98 1187.85 L 1236.6 1213.24 z M 1236.73 1154.54 C 1253.17 1145.31 1269.7 1136.25 1286.32 1127.35 C 1295.73 1121.92 1305.18 1116.55 1314.65 1111.23 L 1236.68 1111.09 L 1236.73 1154.54 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 1056.99 1055.51 L 1110.12 1055.86 L 1110.14 1125.5 L 1110.25 1381.14 L 1024.83 1441.11 C 995.506 1421.81 966.546 1401.97 937.963 1381.59 L 937.974 1055.85 C 953.778 1055.05 974.843 1055.63 991.058 1055.58 L 991.055 1346.62 C 1002.22 1354.63 1013.3 1362.77 1024.29 1371.03 C 1035.28 1362.77 1046.21 1354.43 1057.08 1346.01 C 1055.92 1249.99 1056.99 1151.7 1056.99 1055.51 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 793.821 735.167 C 796.095 740.336 795.063 788.429 795.018 798.044 L 686.205 862.431 C 685.982 899.971 685.991 937.512 686.231 975.052 C 705.175 974.996 724.119 975.049 743.062 975.211 L 743.003 930.219 C 734.201 935.271 724.91 940.192 715.982 945.078 L 716.051 887.738 C 740.678 873.293 768.625 857.057 794.016 844.202 C 794.953 864.805 794.488 886.194 794.361 906.876 L 794.296 1030.13 L 634.918 1030.1 L 634.961 830.64 C 655.782 817.621 677.458 805.217 698.488 792.34 C 729.98 773.057 761.582 753.069 793.821 735.167 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 679.912 1055.45 L 733.025 1055.7 L 733.055 1134.53 C 759.821 1150.48 786.809 1166.07 814.009 1181.27 L 813.994 1055.62 L 867.884 1055.87 L 868.055 1298.5 L 867.849 1350.38 C 856.27 1345.11 826.24 1325.87 814.167 1318.51 C 813.757 1293.67 814.077 1267.88 814.053 1242.96 C 787.207 1227.2 760.19 1211.73 733.009 1196.56 C 733.302 1220.35 733.038 1244.71 733.039 1268.55 C 716.448 1260.04 695.494 1246.96 679.764 1236.84 C 678.377 1221.8 678.028 1061.23 679.912 1055.45 z" />
+            <path fill="rgb(254,254,254)"
+              d="M 1268.11 737.806 C 1280.15 743.282 1307.61 760.752 1320.04 768.205 L 1416.98 825.838 L 1417.06 884.438 C 1386.92 871.057 1350.65 846.142 1319.8 830.499 L 1319.77 866.658 L 1378.24 885.907 C 1378.94 905.921 1378.69 926.975 1378.74 947.073 C 1366.8 941.935 1353.77 936.945 1341.64 932.043 L 1319.76 923.134 L 1319.85 975.057 L 1381.57 974.983 C 1392.26 974.989 1406.78 974.611 1417.05 975.547 L 1417 1030.1 L 1268.16 1030.1 L 1268.11 737.806 z" />
+          </svg></span>
+        <span class="logo-word">DEV<span class="plus">HUB</span></span>
       </a>
+      <nav class="primary">
+        <ul>
+          <li><a href="#topo" class="active">Início</a></li>
+          <li><a href="#acessos">Acesso Rápido</a></li>
+          <li><a href="#repos">Repositório</a></li>
+          <li><a href="#notas">Notas</a></li>
+          <li><a href="index.html" class="nav-dev">Game Hub</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
 
-      <a class="quick-card" href="https://github.com/new" target="_blank" rel="noopener noreferrer">
-        <div class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  <section class="page-head" id="topo">
+    <div class="wrap">
+      <span class="private-tag"><span class="dot"></span> uso pessoal · não indexado</span>
+      <h1>Área Dev</h1>
+      <p>Painel de controle para gerenciar os repositórios, deploys e pendências dos jogos da Nova Arcade. Essa página
+        não faz parte da navegação pública do hub.</p>
+    </div>
+  </section>
+
+  <section class="section" id="acessos">
+    <div class="wrap">
+      <div class="section-title">Acessos rápidos</div>
+      <div class="quick-grid">
+
+        <a class="quick-card" href="https://github.com/Eduardoamaro04" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.43-2.69 5.4-5.25 5.69.42.36.78 1.08.78 2.18 0 1.57-.02 2.84-.02 3.23 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+          </div>
+          <h3>GitHub</h3>
+          <p>Perfil e organização com todos os repositórios dos jogos.</p>
+          <span class="go">Abrir perfil →</span>
+        </a>
+
+        <a class="quick-card" href="https://github.com/new" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <h3>Novo repositório</h3>
+          <p>Criar um repositório isolado para um novo jogo.</p>
+          <span class="go">Criar →</span>
+        </a>
+
+        <a class="quick-card" href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L24 22H0L12 1z" />
+            </svg>
+          </div>
+          <h3>Deploys</h3>
+          <p>Painel de hospedagem — status de build e domínios.</p>
+          <span class="go">Ver painel →</span>
+        </a>
+
+        <a class="quick-card" href="mailto:seuemail@exemplo.com">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16v16H4z" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+          </div>
+          <h3>Feedback recebido</h3>
+          <p>Mensagens enviadas pelo formulário de contato do hub.</p>
+          <span class="go">Abrir caixa →</span>
+        </a>
+
+      </div>
+      <div class="config-note">
+        Edite os links acima diretamente no HTML: cada card em <code>.quick-grid</code> tem um <code>href</code> —
+        troque pelos endereços reais do seu GitHub, do seu painel de deploy e do seu e-mail.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="repos" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-title">Repositórios dos jogos</div>
+      <div class="repo-table">
+        <div class="repo-row repo-head">
+          <span>Jogo</span><span>Status</span><span>Domínio / URL</span><span>Links</span>
         </div>
-        <h3>Novo repositório</h3>
-        <p>Criar um repositório isolado para um novo jogo.</p>
-        <span class="go">Criar →</span>
-      </a>
 
-      <a class="quick-card" href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">
-        <div class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L24 22H0L12 1z"/></svg>
+        <div class="repo-row">
+          <span class="repo-name"><span class="dot dot-live"></span>Pixel Stars</span>
+          <span class="repo-status live">jogável</span>
+          <span class="repo-domain">SEU-DOMINIO.com/pixel-stars/</span>
+          <span class="repo-links">
+            <a href="https://github.com/SEU-USUARIO/pixel-stars" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="https://SEU-DOMINIO.com/pixel-stars/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
+          </span>
         </div>
-        <h3>Deploys</h3>
-        <p>Painel de hospedagem — status de build e domínios.</p>
-        <span class="go">Ver painel →</span>
-      </a>
 
-      <a class="quick-card" href="mailto:seuemail@exemplo.com">
-        <div class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        <div class="repo-row">
+          <span class="repo-name"><span class="dot dot-dev"></span>Bombanana</span>
+          <span class="repo-status dev">em dev</span>
+          <span class="repo-domain">repositório isolado — sem domínio ainda</span>
+          <span class="repo-links">
+            <a href="https://github.com/SEU-USUARIO/bombanana" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="#" class="disabled">Jogar</a>
+          </span>
         </div>
-        <h3>Feedback recebido</h3>
-        <p>Mensagens enviadas pelo formulário de contato do hub.</p>
-        <span class="go">Abrir caixa →</span>
-      </a>
 
-    </div>
-    <div class="config-note">
-      Edite os links acima diretamente no HTML: cada card em <code>.quick-grid</code> tem um <code>href</code> — troque pelos endereços reais do seu GitHub, do seu painel de deploy e do seu e-mail.
-    </div>
-  </div>
-</section>
+        <div class="repo-row">
+          <span class="repo-name"><span class="dot dot-live"></span>City Blitz</span>
+          <span class="repo-status live">jogável</span>
+          <span class="repo-domain">SEU-DOMINIO.com/city-blitz/</span>
+          <span class="repo-links">
+            <a href="https://github.com/SEU-USUARIO/city-blitz" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="https://SEU-DOMINIO.com/city-blitz/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
+          </span>
+        </div>
 
-<section class="section" id="repos" style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-title">Repositórios dos jogos</div>
-    <div class="repo-table">
-      <div class="repo-row repo-head">
-        <span>Jogo</span><span>Status</span><span>Domínio / URL</span><span>Links</span>
+        <div class="repo-row">
+          <span class="repo-name"><span class="dot dot-live"></span>Pong Arena Online</span>
+          <span class="repo-status live">jogável</span>
+          <span class="repo-domain">eduardoamaro04.github.io/PongArena/</span>
+          <span class="repo-links">
+            <a href="https://github.com/Eduardoamaro04/PongArena" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="https://eduardoamaro04.github.io/PongArena/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
+          </span>
+        </div>
+
+        <div class="repo-row">
+          <span class="repo-name"><span class="dot dot-live"></span>Tetris Duel</span>
+          <span class="repo-status live">jogável</span>
+          <span class="repo-domain">SEU-DOMINIO.com/tetris-duel/</span>
+          <span class="repo-links">
+            <a href="https://github.com/SEU-USUARIO/tetris-duel" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="https://SEU-DOMINIO.com/tetris-duel/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
+          </span>
+        </div>
+
+        <div class="repo-row">
+          <span class="repo-name"><span class="dot dot-dev"></span>Tower Defense 3D</span>
+          <span class="repo-status dev">em dev</span>
+          <span class="repo-domain">repositório isolado — sem domínio ainda</span>
+          <span class="repo-links">
+            <a href="https://github.com/SEU-USUARIO/tower-defense-3d" target="_blank" rel="noopener noreferrer">Repo
+              ↗</a>
+            <a href="#" class="disabled">Jogar</a>
+          </span>
+        </div>
       </div>
-
-      <div class="repo-row">
-        <span class="repo-name"><span class="dot dot-live"></span>Pixel Stars</span>
-        <span class="repo-status live">jogável</span>
-        <span class="repo-domain">SEU-DOMINIO.com/pixel-stars/</span>
-        <span class="repo-links">
-          <a href="https://github.com/SEU-USUARIO/pixel-stars" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-          <a href="https://SEU-DOMINIO.com/pixel-stars/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
-        </span>
-      </div>
-
-      <div class="repo-row">
-        <span class="repo-name"><span class="dot dot-dev"></span>Bombanana</span>
-        <span class="repo-status dev">em dev</span>
-        <span class="repo-domain">repositório isolado — sem domínio ainda</span>
-        <span class="repo-links">
-          <a href="https://github.com/SEU-USUARIO/bombanana" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-          <a href="#" class="disabled">Jogar</a>
-        </span>
-      </div>
-
-      <div class="repo-row">
-        <span class="repo-name"><span class="dot dot-live"></span>City Blitz</span>
-        <span class="repo-status live">jogável</span>
-        <span class="repo-domain">SEU-DOMINIO.com/city-blitz/</span>
-        <span class="repo-links">
-          <a href="https://github.com/SEU-USUARIO/city-blitz" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-          <a href="https://SEU-DOMINIO.com/city-blitz/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
-        </span>
-      </div>
-
-      <div class="repo-row">
-        <span class="repo-name"><span class="dot dot-live"></span>Pong Arena Online</span>
-        <span class="repo-status live">jogável</span>
-        <span class="repo-domain">SEU-DOMINIO.com/pong-arena/</span>
-        <span class="repo-links">
-          <a href="https://github.com/SEU-USUARIO/pong-arena" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-          <a href="https://SEU-DOMINIO.com/pong-arena/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
-        </span>
-      </div>
-
-      <div class="repo-row">
-        <span class="repo-name"><span class="dot dot-live"></span>Tetris Duel</span>
-        <span class="repo-status live">jogável</span>
-        <span class="repo-domain">SEU-DOMINIO.com/tetris-duel/</span>
-        <span class="repo-links">
-          <a href="https://github.com/SEU-USUARIO/tetris-duel" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-          <a href="https://SEU-DOMINIO.com/tetris-duel/" target="_blank" rel="noopener noreferrer">Jogar ↗</a>
-        </span>
-      </div>
-
-      <div class="repo-row">
-        <span class="repo-name"><span class="dot dot-dev"></span>Tower Defense 3D</span>
-        <span class="repo-status dev">em dev</span>
-        <span class="repo-domain">repositório isolado — sem domínio ainda</span>
-        <span class="repo-links">
-          <a href="https://github.com/SEU-USUARIO/tower-defense-3d" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-          <a href="#" class="disabled">Jogar</a>
-        </span>
+      <div class="config-note">
+        Cada linha é independente e aponta para um repositório próprio
+        (<code>github.com/SEU-USUARIO/nome-do-jogo</code>), mantendo os jogos isolados do hub. Basta trocar os links
+        pelos seus reais.
       </div>
     </div>
-    <div class="config-note">
-      Cada linha é independente e aponta para um repositório próprio (<code>github.com/SEU-USUARIO/nome-do-jogo</code>), mantendo os jogos isolados do hub. Basta trocar os links pelos seus reais.
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="notas" style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-title">Notas rápidas</div>
-    <div class="notes-box">
-      <textarea id="dev-notes" placeholder="Anote pendências, ideias e bugs aqui. Fica salvo neste navegador."></textarea>
-      <div class="notes-foot">
-        <span class="notes-hint">Salvo automaticamente neste navegador (localStorage) — não é sincronizado entre dispositivos.</span>
-        <button type="button" class="btn-save" id="save-notes">Salvar</button>
+  <section class="section" id="notas" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-title">Notas rápidas</div>
+      <div class="notes-box">
+        <textarea id="dev-notes"
+          placeholder="Anote pendências, ideias e bugs aqui. Fica salvo neste navegador."></textarea>
+        <div class="notes-foot">
+          <span class="notes-hint">Salvo automaticamente neste navegador (localStorage) — não é sincronizado entre
+            dispositivos.</span>
+          <button type="button" class="btn-save" id="save-notes">Salvar</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <span>Área Dev · Nova Arcade</span>
-    <a href="index.html">← Voltar para o hub</a>
-  </div>
-</footer>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:14px;">
+            <span class="logo-mark" style="width:26px;height:26px;"><svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="588.6 540.82 873.45 960.31">
+                <path fill="rgb(254,254,254)"
+                  d="M 1024.74 540.815 C 1038.87 549.94 1056.32 559.621 1070.98 568.269 L 1158.56 619.993 C 1260.04 679.586 1361.17 739.77 1461.95 800.542 L 1462.05 1242.55 L 1026.46 1501.12 C 1020.72 1501.06 627.63 1267.03 588.958 1243.09 C 588.202 1193.68 588.878 1142.51 588.878 1092.98 L 588.91 800.083 C 733.248 713.167 881.149 628.527 1024.74 540.815 z M 603.465 1234.39 L 885.205 1401.32 L 977.494 1456.46 C 983.798 1460.23 1021.22 1483.68 1025.78 1484.22 L 1447.67 1233.78 C 1445.71 1134.68 1447.09 1029.18 1447.39 929.754 C 1447.88 889.595 1447.84 849.432 1447.28 809.274 C 1338.93 744.108 1230.25 679.506 1121.23 615.472 L 1052.97 575.225 C 1049.15 572.974 1027.62 560.065 1024.51 558.939 L 760.831 715.444 C 709.796 745.776 653.864 777.641 603.824 808.913 C 601.36 950.447 604.693 1092.75 603.465 1234.39 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 1031.13 603.168 C 1047.69 610.182 1099.89 642.454 1114.66 655.323 C 1118.6 658.761 1136.11 691.201 1140.6 698.797 C 1149.05 693.932 1159.95 686.484 1168.35 681.054 C 1191.37 693.339 1215.48 708.131 1237.92 721.647 C 1238.18 736.084 1238.06 750.795 1237.99 765.243 C 1237.58 853.456 1238.82 941.822 1237.82 1030.02 L 1186.79 1030.11 C 1185.89 940.7 1186.88 849.739 1186.84 760.167 C 1177.53 754.817 1168.17 749.55 1158.77 744.367 C 1159.37 781.278 1158.9 819.483 1158.94 856.5 L 1158.9 911.318 C 1142.52 902.864 1124.74 892.559 1108.97 882.99 C 1108.17 829.714 1108.64 773.765 1108.81 720.448 C 1100.01 714.107 1090.28 707.994 1081.16 702.047 C 1079.74 810.406 1080.99 921.329 1080.99 1029.88 C 1064.35 1029.81 1047.7 1029.86 1031.06 1030.02 L 1031.13 603.168 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 996.765 614.967 C 999.211 619.571 997.926 983.659 997.927 1030.01 L 945.879 1030.01 C 945.5 979.396 945.449 928.782 945.724 878.169 L 878.234 878.202 C 878.597 893.579 878.328 910.036 878.353 925.5 L 878.245 1030.12 L 827.655 1029.96 L 827.823 718.823 C 879.274 684.24 943.353 646.441 996.765 614.967 z M 878.274 750.384 C 878.197 759.055 876.799 819.288 879.299 823.03 L 945.888 823.009 C 945.895 811.453 946.773 712.297 944.671 709.989 C 925.765 720.868 895.813 738.277 878.274 750.384 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 1182.88 1055.56 L 1369.91 1055.78 L 1370.02 1126.18 C 1357.35 1133.71 1345.2 1142.19 1332.35 1149.44 C 1344.74 1155.32 1357.22 1159.96 1370.01 1164.86 L 1370.07 1235.95 C 1354.4 1245.85 1338.33 1255.55 1322.52 1265.26 C 1304.64 1275.42 1283.97 1288.88 1266.14 1299.76 L 1182.89 1350.17 C 1181.67 1252.77 1182.99 1153.19 1182.88 1055.56 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 1056.99 1055.51 L 1110.12 1055.86 L 1110.14 1125.5 L 1110.25 1381.14 L 1024.83 1441.11 C 995.506 1421.81 966.546 1401.97 937.963 1381.59 L 937.974 1055.85 C 953.778 1055.05 974.843 1055.63 991.058 1055.58 L 991.055 1346.62 C 1002.22 1354.63 1013.3 1362.77 1024.29 1371.03 C 1035.28 1362.77 1046.21 1354.43 1057.08 1346.01 C 1055.92 1249.99 1056.99 1151.7 1056.99 1055.51 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 793.821 735.167 C 796.095 740.336 795.063 788.429 795.018 798.044 L 686.205 862.431 C 685.982 899.971 685.991 937.512 686.231 975.052 C 705.175 974.996 724.119 975.049 743.062 975.211 L 743.003 930.219 C 734.201 935.271 724.91 940.192 715.982 945.078 L 716.051 887.738 C 740.678 873.293 768.625 857.057 794.016 844.202 C 794.953 864.805 794.488 886.194 794.361 906.876 L 794.296 1030.13 L 634.918 1030.1 L 634.961 830.64 C 655.782 817.621 677.458 805.217 698.488 792.34 C 729.98 773.057 761.582 753.069 793.821 735.167 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 679.912 1055.45 L 733.025 1055.7 L 733.055 1134.53 C 759.821 1150.48 786.809 1166.07 814.009 1181.27 L 813.994 1055.62 L 867.884 1055.87 L 868.055 1298.5 L 867.849 1350.38 C 856.27 1345.11 826.24 1325.87 814.167 1318.51 C 813.757 1293.67 814.077 1267.88 814.053 1242.96 C 787.207 1227.2 760.19 1211.73 733.009 1196.56 C 733.302 1220.35 733.038 1244.71 733.039 1268.55 C 716.448 1260.04 695.494 1246.96 679.764 1236.84 C 678.377 1221.8 678.028 1061.23 679.912 1055.45 z" />
+                <path fill="rgb(254,254,254)"
+                  d="M 1268.11 737.806 C 1280.15 743.282 1307.61 760.752 1320.04 768.205 L 1416.98 825.838 L 1417.06 884.438 C 1386.92 871.057 1350.65 846.142 1319.8 830.499 L 1319.77 866.658 L 1378.24 885.907 C 1378.94 905.921 1378.69 926.975 1378.74 947.073 C 1366.8 941.935 1353.77 936.945 1341.64 932.043 L 1319.76 923.134 L 1319.85 975.057 L 1381.57 974.983 C 1392.26 974.989 1406.78 974.611 1417.05 975.547 L 1417 1030.1 L 1268.16 1030.1 L 1268.11 737.806 z" />
+              </svg></span>
+            <span class="logo-word">DEV<span class="plus">HUB</span></span>
+          </div>
+          <p style="color:var(--text-muted);font-size:13.5px;max-width:320px;">Painel interno para controle de
+            repositórios, deploys e notas de desenvolvimento — não indexado publicamente.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#topo">Início</a></li>
+            <li><a href="#acessos">Acesso Rápido</a></li>
+            <li><a href="#repos">Repositório</a></li>
+            <li><a href="#notas">Notas</a></li>
+            <li><a href="index.html" class="nav-dev">Game Hub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <ul>
+            <li><a href="https://github.com/Eduardoamaro04" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel</a></li>
+            <li><a href="index.html">← Voltar ao hub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Área Dev · Nova Arcade · uso pessoal</span>
+        <div class="socials">
+          <a href="https://github.com/Eduardoamaro04" target="_blank" rel="noopener noreferrer">GH</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-<nav class="bottom-nav" aria-label="Navegação principal">
-  <ul>
-    <li><a href="#topo" class="tab-topo active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      Topo
-    </a></li>
-    <li><a href="#repos" class="tab-repos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      Repos
-    </a></li>
-    <li><a href="#notas" class="tab-notas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      Notas
-    </a></li>
-    <li><a href="index.html" class="tab-hub">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><line x1="6" y1="12.5" x2="10" y2="12.5"/><line x1="8" y1="10.5" x2="8" y2="14.5"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>
-      Hub
-    </a></li>
-  </ul>
-</nav>
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <ul>
+      <li><a href="#topo" class="tab-topo active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Topo
+        </a></li>
+      <li><a href="#repos" class="tab-repos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          Repos
+        </a></li>
+      <li><a href="#notas" class="tab-notas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          Notas
+        </a></li>
+      <li><a href="index.html" class="tab-hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="11" rx="4" />
+            <line x1="6" y1="12.5" x2="10" y2="12.5" />
+            <line x1="8" y1="10.5" x2="8" y2="14.5" />
+            <circle cx="15" cy="11" r="1" />
+            <circle cx="18" cy="13.5" r="1" />
+          </svg>
+          Hub
+        </a></li>
+    </ul>
+  </nav>
 
-<script>
-  // menu mobile
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('nav.primary');
-  toggle.addEventListener('click', () => {
-    const open = nav.style.display === 'block';
-    nav.style.display = open ? 'none' : 'block';
-    if(!open){
-      nav.style.position='absolute';
-      nav.style.top='72px';
-      nav.style.left='0';
-      nav.style.right='0';
-      nav.style.background='var(--bg-alt)';
-      nav.style.borderBottom='1px solid var(--line)';
-      nav.style.padding='12px 0';
-      nav.querySelector('ul').style.flexDirection='column';
-      nav.querySelector('ul').style.gap='4px';
-      nav.querySelectorAll('a').forEach(a=>{a.style.display='block';a.style.padding='12px 32px';a.style.borderBottom='none';});
-    }
-  });
-
-  // bottom nav (mobile)
-  const bottomTabs = document.querySelectorAll('.bottom-nav a:not(.tab-hub)');
-  bottomTabs.forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      bottomTabs.forEach(t=>t.classList.remove('active'));
-      tab.classList.add('active');
+  <script>
+    // menu mobile
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('nav.primary');
+    toggle.addEventListener('click', () => {
+      const open = nav.style.display === 'block';
+      nav.style.display = open ? 'none' : 'block';
+      if (!open) {
+        nav.style.position = 'absolute';
+        nav.style.top = '72px';
+        nav.style.left = '0';
+        nav.style.right = '0';
+        nav.style.background = 'var(--bg-alt)';
+        nav.style.borderBottom = '1px solid var(--line)';
+        nav.style.padding = '12px 0';
+        nav.querySelector('ul').style.flexDirection = 'column';
+        nav.querySelector('ul').style.gap = '4px';
+        nav.querySelectorAll('a').forEach(a => { a.style.display = 'block'; a.style.padding = '12px 32px'; a.style.borderBottom = 'none'; });
+      }
     });
-  });
 
-  // notas pessoais (localStorage)
-  const NOTES_KEY = 'novaArcadeDevNotes';
-  const notesArea = document.getElementById('dev-notes');
-  const saveBtn = document.getElementById('save-notes');
-  try{
-    const saved = localStorage.getItem(NOTES_KEY);
-    if(saved) notesArea.value = saved;
-  }catch(e){ /* localStorage indisponível */ }
+    // bottom nav (mobile)
+    const bottomTabs = document.querySelectorAll('.bottom-nav a:not(.tab-hub)');
+    bottomTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        bottomTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
 
-  saveBtn.addEventListener('click', ()=>{
-    try{
-      localStorage.setItem(NOTES_KEY, notesArea.value);
-      saveBtn.textContent = 'Salvo ✓';
-      saveBtn.classList.add('saved');
-      setTimeout(()=>{
-        saveBtn.textContent = 'Salvar';
-        saveBtn.classList.remove('saved');
-      }, 1600);
-    }catch(e){
-      saveBtn.textContent = 'Erro ao salvar';
-    }
-  });
-</script>
+    // notas pessoais (localStorage)
+    const NOTES_KEY = 'novaArcadeDevNotes';
+    const notesArea = document.getElementById('dev-notes');
+    const saveBtn = document.getElementById('save-notes');
+    try {
+      const saved = localStorage.getItem(NOTES_KEY);
+      if (saved) notesArea.value = saved;
+    } catch (e) { /* localStorage indisponível */ }
+
+    saveBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(NOTES_KEY, notesArea.value);
+        saveBtn.textContent = 'Salvo ✓';
+        saveBtn.classList.add('saved');
+        setTimeout(() => {
+          saveBtn.textContent = 'Salvar';
+          saveBtn.classList.remove('saved');
+        }, 1600);
+      } catch (e) {
+        saveBtn.textContent = 'Erro ao salvar';
+      }
+    });
+  </script>
 
 </body>
+
 </html>
